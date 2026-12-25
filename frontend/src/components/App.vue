@@ -80,13 +80,14 @@ const deleteImage = async (path, index, pairIndex) => {
         <div v-for="(pair, pIdx) in results" :key="pIdx" class="pair-card">
           <div class="pair-container">
             <div v-for="(img_path, idx) in pair" :key="idx" class="image-item">
-              <div class="img-wrapper">
-                <img :src="getImageUrl(img_path)" alt="preview" />
-              </div>
-              <p class="file-name">{{ img_path.split('/').pop() }}</p>
-              <div class="actions">
-                <button class="btn-delete" @click="deleteImage(img_path, idx, pIdx)">🗑 削除</button>
-              </div>
+                <div class="img-wrapper" @click="openModal(getImageUrl(img_path))">
+                    <img :src="getImageUrl(img_path)" alt="preview" class="zoomable" />
+                    <div class="zoom-hint">🔍 クリックで拡大</div>
+                </div>
+                <p class="file-name">{{ img_path.split('/').pop() }}</p>
+                <div class="actions">
+                    <button class="btn-delete" @click="deleteImage(img_path, idx, pIdx)">🗑 削除</button>
+                </div>
             </div>
           </div>
         </div>

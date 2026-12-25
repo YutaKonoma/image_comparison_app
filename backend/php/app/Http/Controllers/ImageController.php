@@ -20,7 +20,7 @@ class ImageController extends Controller
         $pythonUrl = env('PYTHON_API_URL') . '/analyze';
 
         // 3. Pythonへリクエストを送信
-        $response = Http::timeout(60)->post($pythonUrl, [
+        $response = Http::timeout(300)->post($pythonUrl, [
             'folder_path' => $request->path,
             'threshold' => $request->threshold ?? 8,
         ]);
@@ -35,6 +35,21 @@ class ImageController extends Controller
             'message' => 'Python APIとの連携に失敗しました'
         ], 500);
     }
+
+    // public function scanByUpload(Request $request)
+    // {
+    //     $request->validate([
+    //         'image' => 'required|image',
+    //         'folder_path' => 'required|string',
+    //     ]);
+
+    //     $response = Http::attach('file', file_get_contents($request->file('image')->getRealPath()),
+    //         $request->file('image')->getClientOriginalName())->post(env('PYTHON_API_URL') . '/find-similar-by-upload', [
+    //             'folder_path' => $request->folder_path,
+    //             'threshold' => $request->threshold ?? 8,
+    //         ]);
+    //     return response()->json($response->json());
+    // }
 
     public function view(Request $request)
     {
